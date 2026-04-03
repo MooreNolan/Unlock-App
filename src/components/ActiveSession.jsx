@@ -14,13 +14,15 @@ export default function ActiveSession() {
   const [visualSeconds, setVisualSeconds] = useState(59);
   const intervalRef = useRef(null);
 
+  const needsTickRef = useRef(false);
+
   useEffect(() => {
     if (!state.activeSession || state.freeMode) return;
 
     intervalRef.current = setInterval(() => {
       setVisualSeconds(prev => {
         if (prev <= 0) {
-          dispatch({ type: 'TICK_MINUTE' });
+          needsTickRef.current = true;
           return 59;
         }
         return prev - 1;
@@ -28,7 +30,15 @@ export default function ActiveSession() {
     }, TICK_MS);
 
     return () => clearInterval(intervalRef.current);
-  }, [state.activeSession, state.freeMode, dispatch]);
+  }, [state.activeSession, state.freeMode]);
+
+  // Dispatch minute tick outside of setState to avoid render-during-render
+  useEffect(() => {
+    if (needsTickRef.current) {
+      needsTickRef.current = false;
+      dispatch({ type: 'TICK_MINUTE' });
+    }
+  });
 
   if (!state.activeSession) return null;
 
