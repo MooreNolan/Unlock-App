@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unlock — Brand Exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --white: #FFFFFF;
+    --black: #000000;
+    --cream: #E8A87C;
+    --cream-light: #F5D5C0;
+    --cream-dark: #D4885A;
+    --warm-gray: #F5F3F0;
+    --mid-gray: #9CA3AF;
+    --cool-gray: #6B7280;
+    --near-black: #111111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── Section styling ── */
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid #F0F0F0;
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dark);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--cool-gray);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--warm-gray);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+  }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 24px;
+  }
+
+  .direction-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-dark);
+    background: var(--cream-light);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 120px 0 100px;
+    text-align: center;
+    border-bottom: 1px solid #F0F0F0;
+  }
+
+  .hero-pretitle {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dark);
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-size: 96px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+
+  .hero-taglines {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .tagline-pill {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--cool-gray);
+    background: var(--warm-gray);
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: 1px solid #EBEBEB;
+    transition: all 0.2s;
+  }
+
+  .tagline-pill:hover {
+    background: var(--cream-light);
+    border-color: var(--cream);
+    color: var(--black);
+  }
+
+  .tagline-pill.featured {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  .hero-note {
+    font-size: 13px;
+    color: var(--mid-gray);
+  }
+
+  /* ── Logo explorations ── */
+  .logo-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    margin-bottom: 16px;
+  }
+
+  .logo-a-icon {
+    width: 36px;
+    height: 36px;
+    margin-right: 14px;
+  }
+
+  .logo-a-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .logo-b-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    position: relative;
+  }
+
+  .logo-c-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .logo-desc {
+    font-size: 13px;
+    color: var(--cool-gray);
+    line-height: 1.5;
+  }
+
+  /* ── App icons ── */
+  .app-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+
+  .app-icon-wrap {
+    text-align: center;
+  }
+
+  .app-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .app-icon-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cool-gray);
+  }
+
+  /* ── Typography ── */
+  .type-option {
+    padding: 40px;
+    background: var(--warm-gray);
+    border-radius: 20px;
+  }
+
+  .type-headline {
+    margin-bottom: 8px;
+  }
+
+  .type-body {
+    color: var(--cool-gray);
+    margin-bottom: 16px;
+  }
+
+  .type-button-sample {
+    display: inline-block;
+    padding: 12px 32px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ── Color swatches ── */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+
+  .swatch {
+    text-align: center;
+  }
+
+  .swatch-block {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+  }
+
+  .swatch-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .swatch-hex {
+    font-size: 12px;
+    color: var(--mid-gray);
+    font-family: 'SF Mono', 'Menlo', monospace;
+  }
+
+  /* ── Brand in use ── */
+  .phone-frame {
+    width: 320px;
+    height: 580px;
+    background: var(--white);
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.05);
+    padding: 48px 24px 24px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .phone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .phone-logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .phone-streak {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cream-dark);
+  }
+
+  .phone-hero {
+    text-align: center;
+    background: var(--warm-gray);
+    border-radius: 24px;
+    padding: 36px 24px;
+    margin-bottom: 20px;
+  }
+
+  .phone-time {
+    font-size: 64px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .phone-time-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mid-gray);
+  }
+
+  .phone-progress {
+    margin-bottom: 20px;
+  }
+
+  .phone-progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .phone-progress-bar {
+    height: 8px;
+    background: #EBEBEB;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .phone-progress-fill {
+    height: 100%;
+    width: 62%;
+    background: linear-gradient(90deg, var(--cream), var(--cream-dark));
+    border-radius: 100px;
+  }
+
+  .phone-unlock-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .phone-unlock-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .phone-unlock-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .phone-unlock-desc {
+    font-size: 12px;
+    color: rgba(0,0,0,0.5);
+  }
+
+  /* ── Recommendation ── */
+  .rec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .rec-card {
+    background: var(--warm-gray);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .rec-category {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 8px;
+  }
+
+  .rec-choice {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .rec-reason {
+    font-size: 13px;
+    color: var(--cool-gray);
+    line-height: 1.5;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .container { padding: 0 24px; }
+    .hero-name { font-size: 56px; }
+    .grid-2, .grid-3, .grid-4, .app-icon-grid, .swatch-grid, .rec-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  HERO                                          -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-pretitle">Brand Exploration</div>
+    <h1 class="hero-name">Unlock</h1>
+    <div class="hero-taglines">
+      <span class="tagline-pill featured">Earn your scroll time</span>
+      <span class="tagline-pill">Unlock yourself</span>
+      <span class="tagline-pill">Hit 10K. Unlock your day.</span>
+      <span class="tagline-pill">Walk &rarr; Earn &rarr; Unlock</span>
+    </div>
+    <p class="hero-note">Tagline explorations &mdash; hover to preview, filled = current recommendation</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  LOGO EXPLORATION                              -->
+<!-- ═══════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">02 &mdash; Identity</div>
+    <h2 class="section-title">Logo Exploration</h2>
+    <p class="section-desc">Three directions ranging from iconic to purely typographic. Each is designed to work at all scales&mdash;app icon, header, splash screen.</p>
+
+    <div class="grid-3">
+      <!-- Direction A -->
+      <div class="card">
+        <div class="direction-tag">Direction A</div>
+        <div class="card-label">Lock Icon + Wordmark</div>
+        <div class="logo-display">
+          <svg class="logo-a-icon" viewBox="0 0 36 36" fill="none">
+            <rect x="4" y="16" width="28" height="18" rx="4" fill="#000"/>
+            <path d="M12 16V11C12 7.68629 14.6863 5 18 5C21.3137 5 24 7.68629 24 11" stroke="#E8A87C" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="18" cy="25" r="2.5" fill="#E8A87C"/>
+          </svg>
+          <span class="logo-a-text">Unlock</span>
+        </div>
+        <p class="logo-desc">Classic and recognizable. The open shackle signals "unlocked" at a glance. Works well at small sizes. Lock icon uses cream-orange for warmth.</p>
+      </div>
+
+      <!-- Direction B -->
+      <div class="card">
+        <div class="direction-tag">Direction B</div>
+        <div class="card-label">Integrated Wordmark</div>
+        <div class="logo-display">
+          <span class="logo-b-text">
+            <span style="position:relative; display:inline-block;">
+              U
+              <svg style="position:absolute; top:-4px; right:-6px; width:14px; height:14px;" viewBox="0 0 14 14" fill="none">
+                <path d="M4 7V4.5C4 2.567 5.567 1 7.5 1" stroke="#E8A87C" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>nlock
+          </span>
+        </div>
+        <p class="logo-desc">The "U" becomes a lock body with an open shackle rising from it. Subtle and clever&mdash;rewards a second look. Feels premium and distinctive.</p>
+      </div>
+
+      <!-- Direction C -->
+      <div class="card">
+        <div class="direction-tag">Direction C</div>
+        <div class="card-label">Pure Wordmark</div>
+        <div class="logo-display">
+          <span class="logo-c-text">Unlock</span>
+        </div>
+        <p class="logo-desc">Maximum restraint. Letterspaced uppercase with light weight. Lets the name do all the work. Feels high-end, editorial, and confident.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  APP ICON EXPLORATION                          -->
+<!-- ═══════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">03 &mdash; App Icon</div>
+    <h2 class="section-title">App Icon Directions</h2>
+    <p class="section-desc">Mobile home screen presence. Each option is shown at app-icon scale with iOS-style rounded corners.</p>
+
+    <div class="app-icon-grid">
+      <!-- Icon 1 -->
+      <div class="app-icon-wrap">
+        <div class="app-icon" style="background: var(--cream);">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <rect x="12" y="24" width="32" height="22" rx="5" fill="#000"/>
+            <path d="M20 24V18C20 13.5817 23.5817 10 28 10C32.4183 10 36 13.5817 36 18" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="28" cy="35" r="3" fill="var(--cream)"/>
+          </svg>
+        </div>
+        <div class="app-icon-label">Black on Cream</div>
+      </div>
+
+      <!-- Icon 2 -->
+      <div class="app-icon-wrap">
+        <div class="app-icon" style="background: var(--black);">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <rect x="12" y="24" width="32" height="22" rx="5" fill="var(--cream)"/>
+            <path d="M20 24V18C20 13.5817 23.5817 10 28 10C32.4183 10 36 13.5817 36 18" stroke="var(--cream)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="28" cy="35" r="3" fill="#000"/>
+          </svg>
+        </div>
+        <div class="app-icon-label">Cream on Black</div>
+      </div>
+
+      <!-- Icon 3 -->
+      <div class="app-icon-wrap">
+        <div class="app-icon" style="background: var(--white); box-shadow: 0 4px 24px rgba(0,0,0,0.1), inset 0 0 0 1px rgba(0,0,0,0.06);">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <rect x="12" y="24" width="32" height="22" rx="5" stroke="#000" stroke-width="2.5" fill="none"/>
+            <path d="M20 24V18C20 13.5817 23.5817 10 28 10C32.4183 10 36 13.5817 36 18" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="28" cy="35" r="3" fill="var(--cream)"/>
+          </svg>
+        </div>
+        <div class="app-icon-label">Outlined on White</div>
+      </div>
+
+      <!-- Icon 4 -->
+      <div class="app-icon-wrap">
+        <div class="app-icon" style="background: var(--near-black);">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <path d="M20 32C20 28 22 24 28 24C34 24 36 28 36 32" stroke="var(--cream)" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M28 24V14" stroke="var(--cream)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="28" cy="38" r="4" fill="var(--cream)"/>
+          </svg>
+        </div>
+        <div class="app-icon-label">Abstract Arc</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  TYPOGRAPHY                                    -->
+<!-- ═══════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">04 &mdash; Typography</div>
+    <h2 class="section-title">Type Directions</h2>
+    <p class="section-desc">Three typeface options, each explored at headline, body, and button scale.</p>
+
+    <div class="grid-3">
+      <!-- Inter -->
+      <div class="type-option">
+        <div class="direction-tag">Option A</div>
+        <div class="card-label">Inter &mdash; Premium Workhorse</div>
+        <h3 class="type-headline" style="font-family:'Inter'; font-size:32px; font-weight:800; letter-spacing:-0.03em; margin-bottom:16px;">Unlock</h3>
+        <p class="type-headline" style="font-family:'Inter'; font-size:20px; font-weight:700; letter-spacing:-0.02em; margin-bottom:12px;">Earn your scroll time</p>
+        <p class="type-body" style="font-family:'Inter'; font-size:14px; font-weight:400;">Walk to earn minutes. Hit 10K and your day is fully unlocked. No gimmicks, no guilt.</p>
+        <div style="margin-top:20px;">
+          <span class="type-button-sample" style="font-family:'Inter';">Start earning</span>
+        </div>
+      </div>
+
+      <!-- DM Sans -->
+      <div class="type-option">
+        <div class="direction-tag">Option B</div>
+        <div class="card-label">DM Sans &mdash; Distinctive + Warm</div>
+        <h3 class="type-headline" style="font-family:'DM Sans'; font-size:32px; font-weight:800; letter-spacing:-0.02em; margin-bottom:16px;">Unlock</h3>
+        <p class="type-headline" style="font-family:'DM Sans'; font-size:20px; font-weight:700; letter-spacing:-0.01em; margin-bottom:12px;">Earn your scroll time</p>
+        <p class="type-body" style="font-family:'DM Sans'; font-size:14px; font-weight:400;">Walk to earn minutes. Hit 10K and your day is fully unlocked. No gimmicks, no guilt.</p>
+        <div style="margin-top:20px;">
+          <span class="type-button-sample" style="font-family:'DM Sans';">Start earning</span>
+        </div>
+      </div>
+
+      <!-- Space Grotesk -->
+      <div class="type-option">
+        <div class="direction-tag">Option C</div>
+        <div class="card-label">Space Grotesk &mdash; Technical + Modern</div>
+        <h3 class="type-headline" style="font-family:'Space Grotesk'; font-size:32px; font-weight:700; letter-spacing:-0.02em; margin-bottom:16px;">Unlock</h3>
+        <p class="type-headline" style="font-family:'Space Grotesk'; font-size:20px; font-weight:600; letter-spacing:-0.01em; margin-bottom:12px;">Earn your scroll time</p>
+        <p class="type-body" style="font-family:'Space Grotesk'; font-size:14px; font-weight:400;">Walk to earn minutes. Hit 10K and your day is fully unlocked. No gimmicks, no guilt.</p>
+        <div style="margin-top:20px;">
+          <span class="type-button-sample" style="font-family:'Space Grotesk';">Start earning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  COLOR SYSTEM                                  -->
+<!-- ═══════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">05 &mdash; Color</div>
+    <h2 class="section-title">Color System</h2>
+    <p class="section-desc">A restrained five-color palette. High contrast with a single warm accent.</p>
+
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-block" style="background: var(--white);"></div>
+        <div class="swatch-name">White</div>
+        <div class="swatch-hex">#FFFFFF</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: var(--warm-gray);"></div>
+        <div class="swatch-name">Warm Gray</div>
+        <div class="swatch-hex">#F5F3F0</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: var(--cream);"></div>
+        <div class="swatch-name">Cream Orange</div>
+        <div class="swatch-hex">#E8A87C</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: var(--cool-gray);"></div>
+        <div class="swatch-name">Cool Gray</div>
+        <div class="swatch-hex">#6B7280</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background: var(--black);"></div>
+        <div class="swatch-name">Black</div>
+        <div class="swatch-hex">#000000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  BRAND IN USE                                  -->
+<!-- ═══════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">06 &mdash; In Context</div>
+    <h2 class="section-title">Brand in Use</h2>
+    <p class="section-desc">A lightweight preview of how the branding would feel inside the product.</p>
+
+    <div style="display:flex; justify-content:center; gap:48px; flex-wrap:wrap;">
+      <!-- Locked state -->
+      <div>
+        <div class="card-label" style="text-align:center; margin-bottom:16px;">Earning State</div>
+        <div class="phone-frame">
+          <div class="phone-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <svg width="20" height="20" viewBox="0 0 36 36" fill="none">
+                <rect x="4" y="16" width="28" height="18" rx="4" fill="#000"/>
+                <path d="M12 16V11C12 7.68629 14.6863 5 18 5C21.3137 5 24 7.68629 24 11" stroke="#E8A87C" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span class="phone-logo">Unlock</span>
+            </div>
+            <span class="phone-streak">&#x1F525; 4</span>
+          </div>
+
+          <div class="phone-hero">
+            <div class="phone-time">35</div>
+            <div class="phone-time-label">min remaining</div>
+          </div>
+
+          <div class="phone-progress">
+            <div class="phone-progress-header">
+              <span>6,200 steps</span>
+              <span style="color:var(--cream-dark);">62%</span>
+            </div>
+            <div class="phone-progress-bar">
+              <div class="phone-progress-fill"></div>
+            </div>
+          </div>
+
+          <div style="background:var(--warm-gray); border-radius:16px; padding:16px; text-align:center;">
+            <div style="font-size:12px; font-weight:600; color:var(--mid-gray); margin-bottom:4px;">Streak Bonus</div>
+            <div style="font-size:13px; font-weight:700;">1 more day &rarr; +30 min</div>
+            <div style="display:flex; gap:6px; margin-top:10px;">
+              <div style="flex:1; height:6px; border-radius:100px; background:var(--cream-dark);"></div>
+              <div style="flex:1; height:6px; border-radius:100px; background:var(--cream-dark);"></div>
+              <div style="flex:1; height:6px; border-radius:100px; background:#E0E0E0;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked state -->
+      <div>
+        <div class="card-label" style="text-align:center; margin-bottom:16px;">Unlocked State</div>
+        <div class="phone-frame">
+          <div class="phone-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <svg width="20" height="20" viewBox="0 0 36 36" fill="none">
+                <rect x="4" y="16" width="28" height="18" rx="4" fill="#E8A87C"/>
+                <path d="M12 16V11C12 7.68629 14.6863 5 18 5C21.3137 5 24 7.68629 24 11" stroke="#E8A87C" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span class="phone-logo">Unlock</span>
+            </div>
+            <span class="phone-streak">&#x1F525; 5</span>
+          </div>
+
+          <div class="phone-unlock-card">
+            <div class="phone-unlock-icon">&#x1F513;</div>
+            <div class="phone-unlock-title">Free Mode</div>
+            <div class="phone-unlock-desc">All apps unlocked for today</div>
+          </div>
+
+          <div class="phone-progress" style="margin-top:20px;">
+            <div class="phone-progress-header">
+              <span>10,847 steps</span>
+              <span style="color:var(--cream-dark);">100%</span>
+            </div>
+            <div class="phone-progress-bar">
+              <div class="phone-progress-fill" style="width:100%;"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
+            <div style="width:64px; height:64px; background:var(--warm-gray); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--cool-gray); flex-direction:column; gap:4px;">
+              <span style="font-size:20px;">&#9654;</span>
+              <span>TikTok</span>
+            </div>
+            <div style="width:64px; height:64px; background:var(--warm-gray); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--cool-gray); flex-direction:column; gap:4px;">
+              <span style="font-size:20px;">&#x1F4F7;</span>
+              <span>Insta</span>
+            </div>
+            <div style="width:64px; height:64px; background:var(--warm-gray); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--cool-gray); flex-direction:column; gap:4px;">
+              <span style="font-size:20px;">&Xopf;</span>
+              <span>X</span>
+            </div>
+          </div>
+
+          <div style="margin-top:24px; text-align:center;">
+            <div style="font-size:12px; color:var(--mid-gray); font-weight:500;">You earned this. Enjoy your day.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  RECOMMENDATION                                -->
+<!-- ═══════════════════════════════════════════════ -->
+<section style="background: var(--near-black); border-bottom:none;">
+  <div class="container">
+    <div class="section-label" style="color: var(--cream);">07 &mdash; Recommendation</div>
+    <h2 class="section-title" style="color: var(--white);">Recommended Direction</h2>
+    <p class="section-desc" style="color: var(--mid-gray);">Based on the brand positioning&mdash;premium, calm, earned freedom&mdash;here is the recommended combination.</p>
+
+    <div class="rec-grid">
+      <div class="rec-card" style="background: rgba(255,255,255,0.06);">
+        <div class="rec-category" style="color:var(--cream);">Logo</div>
+        <div class="rec-choice" style="color:var(--white);">Direction A &mdash; Lock + Wordmark</div>
+        <div class="rec-reason" style="color:var(--mid-gray);">Immediately communicates the product concept. The open shackle is a universally understood symbol. Works at every scale from app icon to marketing.</div>
+      </div>
+      <div class="rec-card" style="background: rgba(255,255,255,0.06);">
+        <div class="rec-category" style="color:var(--cream);">App Icon</div>
+        <div class="rec-choice" style="color:var(--white);">Cream on Black</div>
+        <div class="rec-reason" style="color:var(--mid-gray);">High contrast on the home screen. The dark background signals premium. Cream-orange lock stands out without being loud. Distinctive in a sea of white icons.</div>
+      </div>
+      <div class="rec-card" style="background: rgba(255,255,255,0.06);">
+        <div class="rec-category" style="color:var(--cream);">Typography</div>
+        <div class="rec-choice" style="color:var(--white);">Inter</div>
+        <div class="rec-reason" style="color:var(--mid-gray);">Clean, highly legible, excellent at all weights. Feels premium without being decorative. Pairs naturally with the minimal UI direction. Industry-proven at scale.</div>
+      </div>
+      <div class="rec-card" style="background: rgba(255,255,255,0.06);">
+        <div class="rec-category" style="color:var(--cream);">Tagline</div>
+        <div class="rec-choice" style="color:var(--white);">Earn your scroll time</div>
+        <div class="rec-reason" style="color:var(--mid-gray);">Concise, active, and self-explanatory. Communicates the core loop in five words. "Earn" positions the user with agency. Works in marketing, onboarding, and app store listing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="padding:40px; text-align:center; font-size:12px; color:var(--mid-gray);">
+  Unlock &mdash; Brand Exploration &mdash; For internal review only
+</div>
+
+</body>
+</html>
